@@ -125,9 +125,9 @@ class Collection extends \Magefan\Blog\Model\ResourceModel\Post\Collection
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int
     {
-        return $this->storeId;
+        return (int)$this->storeId;
     }
 
     /**
@@ -141,7 +141,7 @@ class Collection extends \Magefan\Blog\Model\ResourceModel\Post\Collection
      *
      * @return $this
      */
-    public function addStoreFilter($store, $withAdmin = true)
+    public function addStoreFilter($store, $withAdmin = true): static
     {
         if (is_object($store)) {
             $store = $store->getId();
@@ -157,13 +157,13 @@ class Collection extends \Magefan\Blog\Model\ResourceModel\Post\Collection
     /**
      * Add search query filter
      *
-     * @param string $query Search query text.
+     * @param string $term Search query text.
      *
      * @return \Comwrap\ElasticsuiteBlog\Model\ResourceModel\Post\Fulltext\Collection
      */
-    public function addSearchFilter($query)
+    public function addSearchFilter($term): static
     {
-        $this->queryText = $query;
+        $this->queryText = $term;
 
         return $this;
     }
